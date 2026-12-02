@@ -94,6 +94,7 @@ const PluginVideoInfo: React.FC<PluginVideoInfoProps> = (props) => {
           {!!video.views && (
             <span>
               {t("numberOfViews", {
+                count: video.views,
                 viewCount: numberFormatter.format(video.views),
               })}
             </span>

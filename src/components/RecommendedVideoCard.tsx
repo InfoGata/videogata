@@ -52,7 +52,7 @@ const RecommendedVideoCard: React.FC<Props> = (props) => {
     meta.push(
       video.isLive
         ? t("numberOfViewers", { viewerCount: count })
-        : t("numberOfViews", { viewCount: count }),
+        : t("numberOfViews", { count: video.views, viewCount: count }),
     );
   }
   if (video.uploadDate) {
