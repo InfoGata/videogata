@@ -55,7 +55,7 @@ const PluginVideoComments: React.FC<PluginVideoCommentsProps> = (props) => {
   };
   return (
     <div>
-      <div>{comments}</div>
+      <div className="flex flex-col gap-5">{comments}</div>
       {query.hasNextPage && (
         <Button variant="ghost" onClick={onLoadMore}>
           {t("loadMore")}

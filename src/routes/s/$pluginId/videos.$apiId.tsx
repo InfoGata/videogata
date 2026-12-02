@@ -68,16 +68,20 @@ const PluginVideo: React.FC = () => {
           videoId={videoId}
         />
       )}
-      <div className="grid grid-cols-12 gap-10">
+      {/*
+        On a narrow screen the columns stack, and recommendations go first:
+        below the comments they'd be out of reach behind every page of them.
+      */}
+      <div className="grid grid-cols-12 gap-x-10 gap-y-6">
         <div className="col-span-12 lg:col-span-8">
           <PluginVideoComments
             apiId={apiId || ""}
             pluginId={query.data?.pluginId || ""}
           />
         </div>
-        <div className="col-span-12 lg:col-span-4">
+        <div className="order-first col-span-12 lg:order-none lg:col-span-4">
           <RecommendedVideos
-            pluginId={query.data?.pluginId || ""}
+            isLoading={query.isLoading || isLoading}
             videos={query.data?.recommendedVideos || []}
           />
         </div>

@@ -20,77 +20,106 @@ const PluginVideoInfo: React.FC<PluginVideoInfoProps> = (props) => {
   const [showMore, setShowMore] = React.useState(false);
   const numberFormatter = Intl.NumberFormat("en", { notation: "compact" });
 
+  // Only a description taller than the collapsed box gets the toggle; a
+  // short one would just have its last line covered by the fade.
+  const boxRef = React.useRef<HTMLDivElement>(null);
+  const [overflows, setOverflows] = React.useState(false);
+  React.useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const measure = () => {
+      if (!showMore) setOverflows(box.scrollHeight > box.clientHeight + 1);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [showMore, video.description]);
+
   const toggleShowMore = () => {
     setShowMore(!showMore);
   };
 
   const sanitizer = DOMPurify.sanitize;
 
+  const channelParams = {
+    pluginId: video.pluginId || "",
+    apiId: video.channelApiId || "",
+  };
+
   return (
-    <div>
-      <h3
-        className="text-2xl"
+    <div className="mt-3 mb-6">
+      <h1
+        className="text-xl font-semibold leading-snug break-words"
         dangerouslySetInnerHTML={{
           __html: sanitizer(video.title),
         }}
       />
-      <div className="flex gap-4">
-        <div className="flex items-center justify-between w-full">
+      <div className="mt-2 flex items-center justify-between gap-4">
+        {video.channelApiId ? (
           <Link
             to="/s/$pluginId/channels/$apiId"
-            params={{
-              pluginId: video.pluginId || "",
-              apiId: video.channelApiId || "",
-            }}
-            className="text-muted-foreground"
+            params={channelParams}
+            className="truncate font-medium hover:underline"
           >
             {video.channelName}
           </Link>
+        ) : (
+          <span className="truncate font-medium">{video.channelName}</span>
+        )}
+        <div className="flex shrink-0 items-center gap-2">
           {video.likes ? (
-            <div>
-              <ThumbsUpIcon />
+            <span className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-sm font-medium">
+              <ThumbsUpIcon className="size-4" />
               {numberFormatter.format(video.likes)}
-            </div>
+            </span>
           ) : null}
           {video.dislikes ? (
-            <div>
-              <ThumbsDownIcon />
+            <span className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-sm font-medium">
+              <ThumbsDownIcon className="size-4" />
               {numberFormatter.format(video.dislikes)}
-            </div>
+            </span>
           ) : null}
+          <VideoMenu video={video} notCardVideo />
         </div>
-        <VideoMenu video={video} notCardVideo />
       </div>
       <div
+        ref={boxRef}
         className={cn(
-          "mb-5 bg-muted relative overflow-hidden text-sm rounded-lg p-3",
-          !showMore && "h-16"
+          "relative mt-3 overflow-hidden rounded-xl bg-muted p-3 text-sm",
+          !showMore && "max-h-24",
         )}
       >
-        <div className="space-x-2">
-          <span>
-            {video.views &&
-              t("numberOfViews", {
+        <div className="space-x-2 font-medium">
+          {!!video.views && (
+            <span>
+              {t("numberOfViews", {
                 viewCount: numberFormatter.format(video.views),
               })}
-          </span>
-          {video.uploadDate && (
-            <span>
-              <TimeAgo datetime={video.uploadDate} />
             </span>
           )}
+          {video.uploadDate && <TimeAgo datetime={video.uploadDate} />}
         </div>
         {video.description ? (
           <VideoDescrption description={video.description} />
         ) : null}
-        <Button
-          onClick={toggleShowMore}
-          variant="ghost"
-          className="absolute bottom-1 right-1"
-          size="sm"
-        >
-          {showMore ? t("showLess") : t("showMore")}
-        </Button>
+        {/*
+          Collapsed, the button sits on a fade so it doesn't cover a line of
+          the description mid-word.
+        */}
+        {(overflows || showMore) && (
+          <div
+            className={cn(
+              "flex justify-end",
+              !showMore &&
+                "absolute inset-x-0 bottom-0 bg-gradient-to-t from-muted via-muted to-transparent pt-6",
+            )}
+          >
+            <Button onClick={toggleShowMore} variant="ghost" size="sm">
+              {showMore ? t("showLess") : t("showMore")}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

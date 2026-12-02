@@ -52,7 +52,7 @@ const PluginCommentReplies: React.FC<PluginCommentRepliesProps> = (props) => {
   const comments = query?.data?.pages?.map((p) =>
     p?.comments.map((c) => (
       <Comment key={c.apiId} comment={c} plugin={plugin} />
-    ))
+    )),
   );
   const onLoadMore = () => {
     query.fetchNextPage();
@@ -60,9 +60,14 @@ const PluginCommentReplies: React.FC<PluginCommentRepliesProps> = (props) => {
 
   return (
     <>
-      <div className="pl-5">{comments}</div>
+      <div className="mt-2 flex flex-col gap-4">{comments}</div>
       {query.hasNextPage && (
-        <Button variant="ghost" className="pl-5" onClick={onLoadMore}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-ml-3 text-primary"
+          onClick={onLoadMore}
+        >
           {t("loadMoreReplies")}
         </Button>
       )}

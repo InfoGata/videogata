@@ -28,7 +28,12 @@ const Comment: React.FC<CommentProps> = (props) => {
   const replyElement = loadReplies ? (
     <PluginCommentReplies comment={comment} plugin={plugin} />
   ) : (
-    <Button variant="ghost" onClick={onLoadReplies}>
+    <Button
+      variant="ghost"
+      size="sm"
+      className="-ml-3 text-primary"
+      onClick={onLoadReplies}
+    >
       {t("viewReplies")}
     </Button>
   );
@@ -41,28 +46,28 @@ const Comment: React.FC<CommentProps> = (props) => {
     });
 
   return (
-    <div className="flex gap-4">
-      <div>
-        <Avatar>
-          <AvatarImage alt={comment.author} src={image} />
-          <AvatarFallback>{comment.author.slice(0, 2)}</AvatarFallback>
-        </Avatar>
-      </div>
-      <div className="space-y-2">
-        <div className="flex items-baseline">
-          <div className="mr-2">{comment.author}</div>
-          <div className="text-muted-foreground text-xs">{createdDate}</div>
+    <div className="flex gap-3">
+      <Avatar className="size-9 shrink-0">
+        <AvatarImage alt={comment.author} src={image} />
+        <AvatarFallback>{comment.author.slice(0, 2)}</AvatarFallback>
+      </Avatar>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-baseline gap-x-2">
+          <span className="text-sm font-medium">{comment.author}</span>
+          {createdDate && (
+            <span className="text-xs text-muted-foreground">{createdDate}</span>
+          )}
         </div>
-        <p>{comment.content}</p>
-        <div className="flex items-center gap-5">
-          {comment.likes ? (
-            <div className="flex">
-              <ThumbsUpIcon fontSize="small" />
-              {numberFormatter.format(comment.likes)}
-            </div>
-          ) : null}
-        </div>
-        <div>{!!comment.replyCount && replyElement}</div>
+        <p className="mt-1 text-sm whitespace-pre-line break-words">
+          {comment.content}
+        </p>
+        {!!comment.likes && (
+          <div className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ThumbsUpIcon className="size-3.5" />
+            {numberFormatter.format(comment.likes)}
+          </div>
+        )}
+        {!!comment.replyCount && <div className="mt-1">{replyElement}</div>}
       </div>
     </div>
   );
