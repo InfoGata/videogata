@@ -236,6 +236,17 @@ export interface Manifest {
   homepage?: string;
   authentication?: ManifestAuthentication;
   siteMatch?: string[];
+  /**
+   * Site urls that map to a page of their own, e.g. a channel or a video,
+   * rather than the plugin's home. `path` is relative to `/s/<alias>` and
+   * takes the pattern's named groups as `:name`.
+   */
+  redirects?: ManifestRedirect[];
+}
+
+export interface ManifestRedirect {
+  pattern: string;
+  path: string;
 }
 
 export interface ManifestAuthentication {

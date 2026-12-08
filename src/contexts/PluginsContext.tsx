@@ -68,6 +68,7 @@ import * as library from "../sync/library";
 import { resolvePendingLogin } from "../lib/pending-logins";
 import { setPluginsPreInstalled } from "../store/reducers/settingsReducer";
 import { NetworkRequest, SiteRedirectRule } from "../types";
+import { filterValidRedirects } from "../redirect-validation";
 import { mapAsync } from "@infogata/utils";
 import {
   isCorsDisabled,
@@ -949,13 +950,24 @@ export const PluginsProvider: React.FC<React.PropsWithChildren> = (props) => {
       for (const plugin of dbPlugins) {
         const siteMatch = plugin.manifest?.siteMatch;
         if (siteMatch && siteMatch.length > 0 && plugin.id) {
+          const alias = plugin.alias ?? plugin.id;
+          // Without these every page of the site opens the plugin's details
+          // page: a channel or a video needs a pattern of its own.
+          const patternRedirects = filterValidRedirects(
+            plugin.manifest?.redirects ?? [],
+            plugin
+          ).map((r) => ({
+            pattern: r.pattern,
+            redirectPath: `/s/${alias}${r.path}`,
+          }));
           rules.push({
             pluginId: plugin.id,
             pluginName: plugin.name,
             appName: "VideoGata",
             appOrigin: window.location.origin,
             siteMatchPatterns: siteMatch,
-            redirectPath: `/plugins/${plugin.alias ?? plugin.id}`,
+            redirectPath: `/plugins/${alias}`,
+            patternRedirects,
           });
         }
       }
