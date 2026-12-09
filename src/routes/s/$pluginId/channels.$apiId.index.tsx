@@ -119,6 +119,7 @@ const ChannelPage: React.FC = () => {
           isLive={isLive}
           pluginId={channel.pluginId}
           channelApiId={channel.apiId}
+          originalUrl={channel.originalUrl}
         />
       )}
       {hasChannelSearch && (

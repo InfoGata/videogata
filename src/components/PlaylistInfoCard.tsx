@@ -6,6 +6,7 @@ import { ImageInfo } from "../plugintypes";
 import PlaylistImage from "./PlaylistImage";
 import { buttonVariants } from "./ui/button";
 import { Link } from "@tanstack/react-router";
+import { ExternalLink } from "lucide-react";
 
 interface PlaylistInfoCardProps {
   name: string;
@@ -13,12 +14,35 @@ interface PlaylistInfoCardProps {
   isLive?: boolean;
   pluginId?: string;
   channelApiId?: string;
+  originalUrl?: string;
 }
 
+// The url comes from a plugin, so only web links are shown: a javascript: url
+// would run in the app's origin. "https://www.youtube.com/@name" reads as
+// "youtube.com/@name".
+const parseWebUrl = (url?: string) => {
+  if (!url) return undefined;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return undefined;
+    }
+    return {
+      href: parsed.href,
+      label:
+        parsed.hostname.replace(/^www\./, "") +
+        parsed.pathname.replace(/\/$/, ""),
+    };
+  } catch {
+    return undefined;
+  }
+};
+
 const PlaylistInfoCard: React.FC<PlaylistInfoCardProps> = (props) => {
-  const { name, images, pluginId, channelApiId, isLive } = props;
+  const { name, images, pluginId, channelApiId, isLive, originalUrl } = props;
   const { t } = useTranslation();
   const sanitizer = DOMPurify.sanitize;
+  const link = parseWebUrl(originalUrl);
 
   return (
     <div className="flex">
@@ -32,6 +56,18 @@ const PlaylistInfoCard: React.FC<PlaylistInfoCardProps> = (props) => {
             __html: sanitizer(name),
           }}
         />
+        {link && (
+          <a
+            className="text-muted-foreground mb-2 flex w-fit items-center gap-1 text-sm hover:underline"
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            title={t("originalUrl")}
+          >
+            {link.label}
+            <ExternalLink className="size-3.5" />
+          </a>
+        )}
         {isLive && (
           <Link
             className={cn(
