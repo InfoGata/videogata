@@ -94,6 +94,7 @@
     "topItemsDescription": "Popular on {{pluginName}} right now",
     "homeFeedEmpty": "Nothing to show yet",
     "homeFeedEmptyDescription": "{{pluginName}} didn't return any videos. Try another plugin, or check its settings.",
+    "pluginFeedEmptyDescription": "{{pluginName}} didn't return any videos. Check its details page for sign-in or settings.",
     "homeFeedError": "Couldn't load videos",
     "homeFeedErrorDescription": "{{pluginName}} failed to respond. It may be offline or need to be updated.",
     "homeFeedNoPlugins": "No plugins yet",

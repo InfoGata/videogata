@@ -970,7 +970,9 @@ export const PluginsProvider: React.FC<React.PropsWithChildren> = (props) => {
             appName: "VideoGata",
             appOrigin: window.location.origin,
             siteMatchPatterns: siteMatch,
-            redirectPath: `/plugins/${alias}`,
+            // Anything else on the site lands on the plugin's feed, which
+            // falls back to its details page if it has no videos to list.
+            redirectPath: `/s/${alias}`,
             patternRedirects,
           });
         }
