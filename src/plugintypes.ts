@@ -159,6 +159,13 @@ export interface PlaylistVideosResult extends SearchVideoResult {
 export interface ChannelVideosRequest {
   apiId?: string;
   pageInfo?: PageInfo;
+  /** One of the `tabs` a previous result returned; undefined for the default. */
+  tab?: string;
+}
+
+export interface ChannelTab {
+  id: string;
+  name: string;
 }
 
 export interface VideoCommentsRequest {
@@ -193,6 +200,12 @@ export interface VideoComment {
 export interface ChannelVideosResult extends SearchVideoResult {
   channel?: Channel;
   isLive?: boolean;
+  /** The channel's tabs: videos, shorts, live, playlists, … */
+  tabs?: ChannelTab[];
+  /** The tab these results belong to. */
+  tab?: string;
+  /** Playlists on the tab, for tabs that list playlists rather than videos. */
+  playlists?: PlaylistInfo[];
 }
 
 export interface ChannelSearchRequest {

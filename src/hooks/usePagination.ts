@@ -3,8 +3,13 @@ import { PageInfo } from "../plugintypes";
 
 const usePagination = (currentPage?: PageInfo) => {
   const [page, setPage] = React.useState<PageInfo>();
+  // The requests that loaded the pages before this one, so going back asks for
+  // exactly what loaded the previous page. A plugin that pages by continuation
+  // tokens can only hand out the way forward: it has no `prevPage` to give.
+  const [history, setHistory] = React.useState<(PageInfo | undefined)[]>([]);
   const resetPage = () => {
     setPage(undefined);
+    setHistory([]);
   };
 
   if (!currentPage) {
@@ -26,6 +31,11 @@ const usePagination = (currentPage?: PageInfo) => {
     : !!currentPage.nextPage;
 
   const onPreviousPage = () => {
+    if (history.length > 0) {
+      setPage(history[history.length - 1]);
+      setHistory(history.slice(0, -1));
+      return;
+    }
     const prevOffset = currentPage.offset - currentPage.resultsPerPage;
     const newPage: PageInfo = {
       offset: prevOffset,
@@ -43,6 +53,7 @@ const usePagination = (currentPage?: PageInfo) => {
       resultsPerPage: currentPage.resultsPerPage,
       nextPage: currentPage.nextPage,
     };
+    setHistory([...history, page]);
     setPage(newPage);
   };
 

@@ -567,6 +567,10 @@ export const PluginsProvider: React.FC<React.PropsWithChildren> = (props) => {
             i.pluginId = plugin.id;
             i.id = nanoid();
           });
+          result.playlists?.forEach((i) => {
+            i.pluginId = plugin.id;
+            i.id = nanoid();
+          });
           if (result.channel) {
             result.channel.pluginId = plugin.id;
           }
