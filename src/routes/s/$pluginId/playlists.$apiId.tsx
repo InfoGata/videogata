@@ -78,6 +78,7 @@ const PluginPlaylist: React.FC = () => {
         <PlaylistInfoCard
           name={playlistInfo.name || ""}
           images={playlistInfo.images}
+          originalUrl={playlistInfo.originalUrl}
         />
       )}
       <PlaylistMenu

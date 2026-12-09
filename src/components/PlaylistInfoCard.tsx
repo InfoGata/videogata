@@ -19,7 +19,7 @@ interface PlaylistInfoCardProps {
 
 // The url comes from a plugin, so only web links are shown: a javascript: url
 // would run in the app's origin. "https://www.youtube.com/@name" reads as
-// "youtube.com/@name".
+// "youtube.com/@name"; the query stays, since a playlist's id is in it.
 const parseWebUrl = (url?: string) => {
   if (!url) return undefined;
   try {
@@ -31,7 +31,8 @@ const parseWebUrl = (url?: string) => {
       href: parsed.href,
       label:
         parsed.hostname.replace(/^www\./, "") +
-        parsed.pathname.replace(/\/$/, ""),
+        parsed.pathname.replace(/\/$/, "") +
+        parsed.search,
     };
   } catch {
     return undefined;
@@ -58,14 +59,14 @@ const PlaylistInfoCard: React.FC<PlaylistInfoCardProps> = (props) => {
         />
         {link && (
           <a
-            className="text-muted-foreground mb-2 flex w-fit items-center gap-1 text-sm hover:underline"
+            className="text-muted-foreground mb-2 flex w-fit max-w-full items-center gap-1 text-sm hover:underline"
             href={link.href}
             target="_blank"
             rel="noreferrer"
             title={t("originalUrl")}
           >
-            {link.label}
-            <ExternalLink className="size-3.5" />
+            <span className="truncate">{link.label}</span>
+            <ExternalLink className="size-3.5 shrink-0" />
           </a>
         )}
         {isLive && (
