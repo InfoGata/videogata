@@ -10,7 +10,9 @@ interface PlaylistImageProps {
 const PlaylistImage: React.FC<PlaylistImageProps> = (props) => {
   const { images } = props;
   const image = getThumbnailImage(images, playlistThumbnailSize);
-  return <img src={image} className="h-48" />;
+  // YouTube's avatar host answers 429 to a localhost referrer, so channel
+  // avatars break in dev without this.
+  return <img src={image} className="h-48" referrerPolicy="no-referrer" />;
 };
 
 export default PlaylistImage;
