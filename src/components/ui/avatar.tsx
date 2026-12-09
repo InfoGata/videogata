@@ -24,6 +24,9 @@ const AvatarImage = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Image
     ref={ref}
+    // YouTube's avatar host (yt3) intermittently answers 429 to a localhost
+    // referrer. Images here are all third-party, so none needs one.
+    referrerPolicy="no-referrer"
     className={cn("aspect-square h-full w-full", className)}
     {...props}
   />

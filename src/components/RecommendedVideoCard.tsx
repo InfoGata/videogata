@@ -70,6 +70,7 @@ const RecommendedVideoCard: React.FC<Props> = (props) => {
             src={image}
             alt=""
             loading="lazy"
+            referrerPolicy="no-referrer"
             className={cn(
               "mx-auto",
               portrait

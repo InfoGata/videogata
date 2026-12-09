@@ -83,6 +83,7 @@ const HomeVideoCard: React.FC<Props> = (props) => {
               alt=""
               aria-hidden
               loading="lazy"
+              referrerPolicy="no-referrer"
               className="absolute inset-0 size-full scale-125 object-cover blur-xl"
             />
           )}
@@ -91,6 +92,7 @@ const HomeVideoCard: React.FC<Props> = (props) => {
               src={image}
               alt=""
               loading="lazy"
+              referrerPolicy="no-referrer"
               className={cn(
                 "relative mx-auto transition-transform duration-200 group-hover:scale-105",
                 portrait
@@ -128,6 +130,7 @@ const HomeVideoCard: React.FC<Props> = (props) => {
                 src={channelImage}
                 alt=""
                 loading="lazy"
+                referrerPolicy="no-referrer"
                 className="size-9 rounded-full bg-muted object-cover"
               />
             ) : (
