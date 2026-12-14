@@ -6,9 +6,13 @@ interface SettingsState {
   disableAutoUpdatePlugins?: boolean;
   useMiniPlayer?: boolean;
   pluginsPreinstalled?: boolean;
-  // Stored as an opt-out so that state persisted before this existed, which
-  // has no key, means analytics on. Do Not Track overrides it and a build with
-  // no key has nothing to enable; see lib/analytics.
+  /** Analytics is opt-in: undefined means never asked. See lib/analytics. */
+  shareAnalytics?: boolean;
+  /**
+   * No longer written. Analytics used to be on unless this was true, and
+   * persisted state still carries it: true is a "no" that shouldn't be asked
+   * again, but false was never a "yes".
+   */
   disableAnalytics?: boolean;
   cloudSync?: CloudSyncSettings;
 }
@@ -58,8 +62,8 @@ const settingsSlice = createSlice({
     setPluginsPreInstalled: (state) => {
       return { ...state, pluginsPreinstalled: true };
     },
-    setDisableAnalytics: (state, action: PayloadAction<boolean>) => {
-      return { ...state, disableAnalytics: action.payload };
+    setShareAnalytics: (state, action: PayloadAction<boolean>) => {
+      return { ...state, shareAnalytics: action.payload };
     },
     updateCloudSync: (
       state,
@@ -83,7 +87,7 @@ export const {
   toggleDisableAutoUpdatePlugins,
   toggleUseMiniPlayer,
   setPluginsPreInstalled,
-  setDisableAnalytics,
+  setShareAnalytics,
   updateCloudSync,
 } = settingsSlice.actions;
 export default settingsSlice.reducer;

@@ -1,6 +1,7 @@
 import { Outlet, createRootRoute } from "@tanstack/react-router";
 import React from "react";
 import { z } from "zod";
+import AnalyticsPrompt from "../components/AnalyticsPrompt";
 import MiniPlayer from "../components/MiniPlayer";
 import { Toaster } from "../components/ui/sonner";
 import useOffline from "../hooks/useOffline";
@@ -47,6 +48,7 @@ export const Root: React.FC = () => {
         <Toaster closeButton />
         <SideBar />
         <main className="pt-[calc(5rem+env(safe-area-inset-top))] flex-1 pl-2 overflow-auto pb-[calc(0.25rem+env(safe-area-inset-bottom))]">
+          <AnalyticsPrompt />
           <MiniPlayer />
           <Outlet />
         </main>

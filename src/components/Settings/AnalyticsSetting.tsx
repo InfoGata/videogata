@@ -1,6 +1,6 @@
 import { analyticsConfigured, doNotTrackEnabled } from "@/lib/analytics";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setDisableAnalytics } from "@/store/reducers/settingsReducer";
+import { setShareAnalytics } from "@/store/reducers/settingsReducer";
 import { Link } from "@tanstack/react-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -9,8 +9,8 @@ import { Switch } from "../ui/switch";
 
 const AnalyticsSetting: React.FC = () => {
   const dispatch = useAppDispatch();
-  const disableAnalytics = useAppSelector(
-    (state) => state.settings.disableAnalytics
+  const shareAnalytics = useAppSelector(
+    (state) => state.settings.shareAnalytics
   );
   const { t } = useTranslation("settings");
 
@@ -26,9 +26,9 @@ const AnalyticsSetting: React.FC = () => {
           id="analytics"
           // Left interactive under Do Not Track so the choice is still
           // recorded, but shown off because nothing is being collected.
-          checked={!disableAnalytics && !doNotTrack}
+          checked={shareAnalytics === true && !doNotTrack}
           onCheckedChange={(checked) =>
-            dispatch(setDisableAnalytics(!checked))
+            dispatch(setShareAnalytics(checked))
           }
         />
         <Label htmlFor="analytics">{t("analytics")}</Label>

@@ -12,8 +12,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PluginsProvider } from "./contexts/PluginsContext";
 import { LibraryProvider } from "./sync/LibraryContext";
 import { ExtensionProvider } from "./contexts/ExtensionContext";
-import AnalyticsProvider from "./components/AnalyticsProvider";
-import AnalyticsPreference from "./components/AnalyticsPreference";
+import Analytics from "./components/Analytics";
 import AppErrorBoundary from "./components/AppErrorBoundary";
 import OtaUpdates from "./components/OtaUpdates";
 import { removeNativeServiceWorker } from "./lib/service-worker";
@@ -35,30 +34,28 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
         and the router's own error handling only covers routes. */}
     <AppErrorBoundary>
     <OtaUpdates />
-    <AnalyticsProvider>
-      <Provider store={store}>
-        <PersistGate loading={null} persistor={persistor}>
-          {/* Inside PersistGate so it acts on the remembered choice rather than
-              the default, and inside the provider so there is a client to tell. */}
-          <AnalyticsPreference />
-          <title>VideoGata</title>
-          <ThemeProvider defaultTheme="system">
-            <ExtensionProvider>
-              <IconContext.Provider value={{ className: "size-5" }}>
-                <QueryClientProvider client={queryClient}>
-                  <PluginsProvider>
-                    {/* Inside PluginsProvider: syncing goes through a plugin. */}
-                    <LibraryProvider>
-                      <Router />
-                    </LibraryProvider>
-                  </PluginsProvider>
-                </QueryClientProvider>
-              </IconContext.Provider>
-            </ExtensionProvider>
-          </ThemeProvider>
-        </PersistGate>
-      </Provider>
-    </AnalyticsProvider>
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        {/* Inside PersistGate so it acts on the remembered choice rather than
+            the default. */}
+        <Analytics />
+        <title>VideoGata</title>
+        <ThemeProvider defaultTheme="system">
+          <ExtensionProvider>
+            <IconContext.Provider value={{ className: "size-5" }}>
+              <QueryClientProvider client={queryClient}>
+                <PluginsProvider>
+                  {/* Inside PluginsProvider: syncing goes through a plugin. */}
+                  <LibraryProvider>
+                    <Router />
+                  </LibraryProvider>
+                </PluginsProvider>
+              </QueryClientProvider>
+            </IconContext.Provider>
+          </ExtensionProvider>
+        </ThemeProvider>
+      </PersistGate>
+    </Provider>
     </AppErrorBoundary>
   </React.StrictMode>
 );
