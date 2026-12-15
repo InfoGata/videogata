@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AnalyticsSetting from "@/components/Settings/AnalyticsSetting";
+import OtaUpdatesSetting from "@/components/Settings/OtaUpdatesSetting";
 import CloudSyncSettings from "@/components/Settings/CloudSyncSettings";
 import DisableAutoUpdateSetting from "@/components/Settings/DisableAutoUpdateSetting";
 import ThemeChangeSetting from "@/components/Settings/ThemeChangeSetting";
@@ -16,6 +17,7 @@ const Settings: React.FC = () => {
       <UseMiniPlayerSetting />
       <ThemeChangeSetting />
       <AnalyticsSetting />
+      <OtaUpdatesSetting />
     </div>
   );
 };

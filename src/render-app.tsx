@@ -33,12 +33,12 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     {/* Outermost on purpose: everything below can throw during first render,
         and the router's own error handling only covers routes. */}
     <AppErrorBoundary>
-    <OtaUpdates />
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         {/* Inside PersistGate so it acts on the remembered choice rather than
             the default. */}
         <Analytics />
+        <OtaUpdates />
         <title>VideoGata</title>
         <ThemeProvider defaultTheme="system">
           <ExtensionProvider>
